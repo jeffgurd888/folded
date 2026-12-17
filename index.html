@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FOLDED. — Find a Folder Near You</title>
+<meta name="description" content="FOLDED is the free-forever public map of registered home-laundry folders. Washed, dried, and folded — $10 a load.">
+<style>
+  :root{--navy:#16324f;--navy2:#1f4e79;--cream:#faf6ee;--gold:#e8a33d;--ink:#222;--card:#fff}
+  *{box-sizing:border-box}
+  body{margin:0;font-family:Georgia,'Times New Roman',serif;background:var(--cream);color:var(--ink)}
+  header{background:var(--navy);color:var(--cream);padding:28px 16px 22px;text-align:center}
+  header h1{margin:0;font-size:3rem;letter-spacing:.02em}
+  header h1 .dot{color:var(--gold)}
+  header p.tag{margin:6px 0 0;font-size:1.15rem;letter-spacing:.14em;text-transform:uppercase}
+  header p.sub{margin:10px auto 0;max-width:560px;font-family:Helvetica,Arial,sans-serif;font-size:.98rem;line-height:1.5;color:#dfe9f2}
+  nav{background:var(--navy2);text-align:center;padding:10px}
+  nav a{color:#fff;text-decoration:none;margin:0 12px;font-family:Helvetica,Arial,sans-serif;font-size:.95rem}
+  nav a:hover{text-decoration:underline}
+  main{max-width:860px;margin:0 auto;padding:20px 14px 40px}
+  .freebar{background:var(--gold);color:#231a05;text-align:center;font-family:Helvetica,Arial,sans-serif;font-weight:bold;padding:10px;border-radius:8px;margin:14px 0}
+  h2{color:var(--navy);border-bottom:3px solid var(--gold);padding-bottom:6px}
+  .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;font-family:Helvetica,Arial,sans-serif}
+  .step{background:var(--card);border:1px solid #ddd3bf;border-radius:10px;padding:14px}
+  .step b{color:var(--navy)}
+  .step .n{display:inline-block;background:var(--navy);color:#fff;border-radius:50%;width:26px;height:26px;line-height:26px;text-align:center;font-weight:bold;margin-bottom:8px}
+  .search{width:100%;padding:12px;font-size:1rem;border:2px solid var(--navy);border-radius:8px;font-family:Helvetica,Arial,sans-serif}
+  .folder{background:var(--card);border:1px solid #ddd3bf;border-left:8px solid var(--navy);border-radius:10px;padding:16px;margin:14px 0}
+  .folder h3{margin:0 0 4px;color:var(--navy)}
+  .folder .meta{font-family:Helvetica,Arial,sans-serif;font-size:.92rem;color:#555}
+  .stars{color:var(--gold);font-size:1.1rem;letter-spacing:2px}
+  .price{display:inline-block;background:var(--navy);color:#fff;padding:4px 10px;border-radius:20px;font-family:Helvetica,Arial,sans-serif;font-weight:bold}
+  .pinbtn{display:inline-block;margin-top:10px;background:var(--gold);color:#231a05;font-family:Helvetica,Arial,sans-serif;font-weight:bold;text-decoration:none;padding:9px 16px;border-radius:8px}
+  .mapbox{background:#eaf1f6;border:2px dashed var(--navy2);border-radius:10px;padding:16px;text-align:center;font-family:Helvetica,Arial,sans-serif}
+  .pin{font-size:2rem}
+  footer{background:var(--navy);color:#cfdde8;text-align:center;padding:20px 12px;font-family:Helvetica,Arial,sans-serif;font-size:.88rem;line-height:1.6}
+  footer a{color:var(--gold)}
+  .fine{font-size:.85rem;color:#666;font-family:Helvetica,Arial,sans-serif;line-height:1.55}
+</style>
+</head>
+<body>
+<header>
+  <h1>FOLDED<span class="dot">.</span></h1>
+  <p class="tag">Washed, Dried, and Folded.</p>
+  <p class="sub" style="font-size:1.25rem;color:#fff"><b>Get Pinned and Folded Today — set your
+  own hours and create your own repeat customers.</b></p>
+  <p class="sub">The public map of registered home-laundry <b>folders</b> — neighbors running the
+  FOLDED model from their own homes. Zero hassle. Zero delay.</p>
+</header>
+<nav>
+  <a href="index.html">📍 Find a Folder</a>
+  <a href="register.html">Register Your Pin</a>
+  <a href="folders/jeff-gurd-eco-kleen.html">Founding Folder</a>
+</nav>
+<main>
+  <div class="freebar">🗺️ FREE FOREVER to browse and find a folder. Always.</div>
+
+  <h2>📍 Folder Map &amp; Directory</h2>
+  <p>Every pin below is a registered FOLDED location — one pin per ebook, one location per
+  unique QR code. Search by town or ZIP to find drop-off and pickup service near you.</p>
+  <input class="search" id="q" type="search" placeholder="Search town, state, or service… (e.g. Schoolcraft)" oninput="render()">
+  <div class="mapbox" id="mapbox" style="margin-top:14px">
+    <div class="pin">📍</div>
+    <div id="maptitle"><b>Schoolcraft, Michigan</b> — 1 active pin</div>
+    <div class="fine">The map grows one verified registration at a time. New pins appear here as
+    ebook folders register their location.</div>
+  </div>
+  <div id="list"></div>
+
+  <h2>How FOLDED Works</h2>
+  <div class="steps">
+    <div class="step"><span class="n">1</span><br><b>Drop off</b><br>Leave your load in the basket
+      on your folder's porch — clear bag, tagged with your name.</div>
+    <div class="step"><span class="n">2</span><br><b>Washed, dried, folded</b><br>Folded with care,
+      vacuum pressed, and tied off clean in a fresh liner.</div>
+    <div class="step"><span class="n">3</span><br><b>Back in a few hours</b><br>Returned to the same
+      spot. $10 cash a load. Tips for special requests accepted.</div>
+    <div class="step"><span class="n">4</span><br><b>Rate your folder ⭐</b><br>Every folder carries
+      a public star rating, like the ride apps — good folders rise.</div>
+  </div>
+
+  <h2>Run a FOLDED of Your Own</h2>
+  <p>The money is in the model, not the map. The <b>FOLDED ebook is $9.99</b> — the complete
+  at-home laundry business model — and you <b>make it back on your first sale</b>: one $10 load
+  covers it. Each ebook carries its <b>own unique QR code</b>, registered to <b>one location</b>.
+  Scan it, register, and your pin goes live on this map. Want three locations? Three ebooks,
+  three codes, three pins — each purchased individually. Your pin <b>renews yearly</b> at $9.99
+  to stay on the map.</p>
+  <p><a class="pinbtn" href="register.html">How registration works →</a></p>
+
+  <h2>Reference &amp; Usefulness</h2>
+  <p class="fine">FOLDED pin pages are built in the spirit of the local directories people
+  already know — a profile, services, prices, star ratings, and customer reviews on one page,
+  the way Yelp and Angi (formerly Angie's List) do it. <b>FOLDED is an independent directory
+  and is not affiliated with, partnered with, or endorsed by Yelp or Angi.</b> We simply believe
+  a neighborhood laundry folder deserves the same honest, useful profile as any other local
+  business — and that this map should stay free for everyone, forever.</p>
+</main>
+<footer>
+  FOLDED. — Washed, Dried, and Folded. • Zero Hassle. Zero Delay.<br>
+  Founded by Jeff Gurd / Eco-Kleen, Schoolcraft, MI • 269-370-5817 • Cash App $Gurd888<br>
+  Browsing this map is free forever. Folders register with the $9.99 ebook + yearly pin renewal.
+</footer>
+<script>
+const FOLDERS = [
+  {"id":"jeff-gurd-eco-kleen","name":"Jeff Gurd — Eco-Kleen","role":"Founding Folder #1",
+   "town":"Schoolcraft","state":"MI","area":"Schoolcraft / Portage / south Kalamazoo",
+   "price":10,"pickup":"Pickup available","rating":null,"count":0,
+   "services":"Wash / Dry / Fold • Vacuum pressed & tied off • Hung or pressed when needed",
+   "page":"folders/jeff-gurd-eco-kleen.html"}
+];
+function stars(f){
+  if(!f.rating) return '<span class="stars">☆☆☆☆☆</span> New folder — no ratings yet';
+  const full = Math.round(f.rating);
+  return '<span class="stars">' + '★'.repeat(full) + '☆'.repeat(5-full) + '</span> ' +
+         f.rating.toFixed(1) + ' (' + f.count + ' ratings)';
+}
+function render(){
+  const q = (document.getElementById('q').value || '').toLowerCase();
+  const list = document.getElementById('list');
+  const hits = FOLDERS.filter(f => (f.name+' '+f.town+' '+f.state+' '+f.area+' '+f.services)
+    .toLowerCase().includes(q));
+  list.innerHTML = hits.length ? hits.map(f =>
+    '<div class="folder"><h3>📍 ' + f.name + '</h3>' +
+    '<div class="meta">' + f.role + ' • ' + f.town + ', ' + f.state + ' — serving ' + f.area + '</div>' +
+    '<p>' + stars(f) + '</p>' +
+    '<p>' + f.services + '<br><span class="meta">' + f.pickup + ' • Back in a few hours</span></p>' +
+    '<span class="price">$' + f.price + ' / load</span><br>' +
+    '<a class="pinbtn" href="' + f.page + '">View pin page →</a></div>').join('')
+    : '<p class="fine">No registered folder matches that search yet. New pins are added as folders register.</p>';
+  document.getElementById('maptitle').innerHTML =
+    '<b>' + hits.length + ' active pin' + (hits.length === 1 ? '' : 's') + '</b>' +
+    (hits.length && hits[0] ? ' — ' + hits[0].town + ', ' + hits[0].state : '');
+}
+render();
+</script>
+</body>
+</html>
